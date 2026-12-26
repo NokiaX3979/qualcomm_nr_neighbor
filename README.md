@@ -3,10 +3,7 @@
 **把基带实测的 5G 邻区注入 Android 的 `CellInfo`，让普通应用也能看到邻区。**
 
 Android 的 `getAllCellInfo()` 只返回服务小区和网络主动下发的邻区，而高通基带的测量数据库里其实有完整的邻区列表（PCI / ARFCN / RSRP / RSRQ / SSB）。这个模块通过 root 守护进程把那份数据读出来，再以 LSPosed 模块的形式注入回框架，于是 CellMapper、NetMonitor、Cellular-Pro 这类应用就能显示 5G 邻区了。
-
-- 版本：0.8
-- 包名：`devnx.qnr.neighbor`
-- 许可：GPL-3.0
+注：大部分工作由AI (DeepSeek)完成，非本人手写代码
 
 ---
 
@@ -102,16 +99,16 @@ Android 的 `getAllCellInfo()` 只返回服务小区和网络主动下发的邻�
 
 ## 设置页
 
-### 四行状态
+### 运行状态
 
 | 状态 | 判据 |
 |---|---|
-| root 权限 | `su -c id` 是否返回 `uid=0` |
+| root 权限 | `su -c id` 是否返回 `uid=0`(是否给予root权限) |
 | 模块已启用 | 模块是否被 LSPosed 加载进可见进程 |
 | 已劫持 com.android.phone | phone 进程是否应答状态广播 |
 | celld 守护进程 | `pidof celld` 是否有结果 |
 
-### 五个开关（三级级联）
+### 开关
 
 ```
 启用 celld 数据通道        关 → 下面全部禁用
@@ -126,9 +123,9 @@ Android 的 `getAllCellInfo()` 只返回服务小区和网络主动下发的邻�
 - **推导邻区 NCI**：⚠️ 见下方「已知限制」
 - **详细日志**：记录每一次注入调用
 
-### 两个按钮
+### 按钮功能
 
-- **重启 com.android.phone**：先让模块自杀（有序广播，模块收到后 `killProcess`）；模块没加载时退到 root `killall`；都没有则提示失败
+- **重启 com.android.phone**：让com.android.phone来生效hook（有序广播，模块收到后 `killProcess`）；模块没加载时退到 root `killall`；都没有则提示失败
 - **部署 / 启动 celld**：手动重新释放并启动守护进程
 
 ### 日志窗口
