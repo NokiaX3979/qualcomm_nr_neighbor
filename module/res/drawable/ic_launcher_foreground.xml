@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标前景：两座堆叠的信号塔。
+  后面那座白色（P = Primary，服务小区），前面那座青色（N = Neighbor，邻区）。
+  内容全部收在中央安全区内（x,y 约 20..88），圆形/方形/水滴裁剪都不会缺角。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 后塔：白色 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F2F5FA"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M28,23a11,11 0 0 0,0 15" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F2F5FA"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M48,23a11,11 0 0 1,0 15" />
+    <path
+        android:fillColor="#F2F5FA"
+        android:pathData="M38,31m-6,0a6,6 0 1 0,12 0a6,6 0 1 0,-12 0" />
+    <path
+        android:fillColor="#F2F5FA"
+        android:pathData="M38,37L30,60h16z" />
+
+    <!-- 前塔：青色 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M51,35a13,13 0 0 0,0 18" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M75,35a13,13 0 0 1,0 18" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M63,45m-7,0a7,7 0 1 0,14 0a7,7 0 1 0,-14 0" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M63,52L52,76h22z" />
+
+    <!-- P：灰 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#8C97A8"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,72L30,63L33.5,63A2.6,2.6 0 0 1,33.5 68.2L30,68.2" />
+
+    <!-- N：黄 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFD54F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M60,88L60,79L67,88L67,79" />
+</vector>

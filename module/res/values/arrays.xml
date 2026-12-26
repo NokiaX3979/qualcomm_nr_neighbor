@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed 据此预填作用域；用户仍可手动调整。
+         devnx.qnr.neighbor 自己也在里面：模块在设置页进程里加载一次，
+         就能确证"LSPosed 里已启用"，不用去读 /data/adb 下那个 0700 的配置库。 -->
+    <string-array name="xposedscope">
+        <item>com.android.phone</item>
+        <item>devnx.qnr.neighbor</item>
+    </string-array>
+</resources>
