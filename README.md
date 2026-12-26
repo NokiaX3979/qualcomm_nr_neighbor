@@ -20,7 +20,7 @@ Android 的 `getAllCellInfo()` 只返回服务小区和网络主动下发的邻�
 | 架构 | **仅 arm64**（`aarch64`） |
 | Android | 11 及以上（minSdk 30） |
 | 包名 | 依赖 `com.android.phone` 这个包名，深度定制 ROM 可能不同 |
-| 已验证机型 | 骁龙 X75（布局版本 `0x2000a`） |
+| 已验证机型 | MEIZU 21 Pro - 骁龙 X75（布局版本 `0x2000a`） |
 
 > **其它机型/固件很可能装上没反应**：`0xB97F` 的位布局随固件版本变化，本仓库只实现了 `0x2000a` 一种。遇到新版本需要在 `daemon/celld.c` 的 `LAYOUTS[]` 里补表。
 
